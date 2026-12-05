@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FCF5EB">
+
+    <title>Meal Planner — OpenPlate</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="planner.js"></script>
+</head>
+
+<body class="planner-page">
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- NAVIGATION -->
+
+    <header class="site-header">
+
+        <div class="nav-container">
+
+            <a class="logo" href="index.html">
+                <span class="logo-mark">
+                    <i data-lucide="utensils"></i>
+                </span>
+                OpenPlate<span class="logo-dot">.</span>
+            </a>
+
+            <nav id="navigation" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="find.html">Find Food</a>
+                <a href="planner.html" aria-current="page">Meal Planner</a>
+                <a href="support.html">Get Support</a>
+            </nav>
+
+            <a class="button nav-cta" href="find.html">
+                Find food near me
+                <i data-lucide="arrow-up-right"></i>
+            </a>
+
+            <button class="menu-toggle icon-button"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    aria-controls="navigation">
+                <i data-lucide="menu"></i>
+            </button>
+
+        </div>
+
+    </header>
+
+    <main id="main">
+
+        <!-- PAGE TITLE -->
+
+        <section class="container planner-hero">
+
+            <div>
+
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    PLAN AHEAD, YOUR WAY
+                </div>
+
+                <h1>Your weekly food plan.</h1>
+
+                <p>
+                    Keep track of when and where you can get food
+                    this week — meals at home, community meals and
+                    pantry visits, all in one place.
+                </p>
+
+            </div>
+
+            <div class="planner-hero-actions">
+
+                <button type="button" class="button" id="add-entry">
+                    <i data-lucide="plus"></i>
+                    Add a meal or visit
+                </button>
+
+                <button type="button" class="button button-outline" id="print-plan">
+                    <i data-lucide="printer"></i>
+                    Print this week
+                </button>
+
+            </div>
+
+        </section>
+
+        <div class="container">
+
+            <div class="demo-notice planner-privacy">
+
+                <i data-lucide="lock"></i>
+
+                <div>
+                    <strong>Private to this device:</strong>
+                    your plan is saved only in this browser on this
+                    device. There's no account and nothing is sent to
+                    a server. A planned visit is not a reservation —
+                    always confirm with the provider. Food resources
+                    from the finder are fictional demonstrations.
+                </div>
+
+            </div>
+
+            <div id="planner-load-warning" class="planner-load-warning" role="alert" hidden>
+                <i data-lucide="triangle-alert"></i>
+                <span>
+                    Some previously saved plan information couldn't be
+                    read and has been left out. Anything you add now
+                    will be saved normally.
+                </span>
+            </div>
+
+        </div>
+
+        <!-- WEEKLY TIMETABLE -->
+
+        <section class="container planner-week" aria-labelledby="week-label">
+
+            <div class="week-toolbar">
+
+                <div>
+                    <p class="eyebrow" id="week-eyebrow">THIS WEEK</p>
+                    <h2 id="week-label" tabindex="-1">Week</h2>
+                </div>
+
+                <div class="week-nav" role="group" aria-label="Change week">
+
+                    <button type="button" class="button button-outline button-small" id="prev-week">
+                        <i data-lucide="chevron-left"></i>
+                        Previous week
+                    </button>
+
+                    <button type="button" class="button button-outline button-small" id="this-week">
+                        This week
+                    </button>
+
+                    <button type="button" class="button button-outline button-small" id="next-week">
+                        Next week
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- WEEKLY OVERVIEW -->
+
+            <div id="planner-summary" class="planner-summary"></div>
+
+            <p id="planner-message" class="planner-message"></p>
+
+            <div class="planner-legend" aria-hidden="true">
+                <span><i data-lucide="house"></i> At home</span>
+                <span><i data-lucide="hand-heart"></i> Food provider visit</span>
+                <span><i data-lucide="circle-check"></i> Completed</span>
+            </div>
+
+            <div id="planner"
+                 class="planner-grid"
+                 role="region"
+                 aria-label="Weekly meal plan, Monday to Sunday"></div>
+
+            <div class="planner-week-footer">
+                <button type="button" class="text-button" id="clear-week">
+                    Clear this week's plan
+                </button>
+            </div>
+
+        </section>
+
+        <!-- UPCOMING VISITS AND SAVED RESOURCES -->
+
+        <section class="container planner-extras">
+
+            <div class="planner-panel">
+                <h2>
+                    <i data-lucide="hand-heart"></i>
+                    Upcoming food visits
+                </h2>
+                <div id="upcoming-visits"></div>
+            </div>
+
+            <div class="planner-panel">
+                <h2>
+                    <i data-lucide="bookmark"></i>
+                    Your saved resources
+                </h2>
+                <div id="planner-saved"></div>
+            </div>
+
+        </section>
+
+        <!-- LOCAL DATA CONTROLS -->
+
+        <section class="container planner-data" aria-labelledby="data-heading">
+
+            <div>
+                <h2 id="data-heading">Your information</h2>
+                <p>
+                    OpenPlate stores your meal plan and saved resources
+                    only in this browser. Clearing your browser data
+                    will also remove them. You can delete them here at
+                    any time.
+                </p>
+            </div>
+
+            <div class="planner-data-actions">
+                <button type="button" class="button button-outline" id="clear-saved">
+                    <i data-lucide="bookmark-x"></i>
+                    Remove saved resources
+                </button>
+                <button type="button" class="button button-danger" id="delete-all-plans">
+                    <i data-lucide="trash-2"></i>
+                    Delete all meal plans
+                </button>
+            </div>
+
+        </section>
+
+        <!-- REAL FOOD ASSISTANCE -->
+
+        <section class="container help-section">
+
+            <div>
+                <h3>Need food assistance right now?</h3>
+                <p>
+                    211 can connect you with real community
+                    resources and food assistance.
+                </p>
+            </div>
+
+            <div class="help-actions">
+                <a class="button" href="tel:211">
+                    <i data-lucide="phone"></i>
+                    Call 211
+                </a>
+                <a class="button button-outline"
+                   href="https://www.211.org/"
+                   target="_blank"
+                   rel="noopener">
+                    Visit 211
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-grid">
+
+            <div>
+                <a class="logo" href="index.html">
+                    <span class="logo-mark">
+                        <i data-lucide="utensils"></i>
+                    </span>
+                    OpenPlate<span class="logo-dot">.</span>
+                </a>
+                <p>
+                    Connecting communities,
+                    one meal at a time.
+                </p>
+            </div>
+
+            <div>
+                <h4>Explore</h4>
+                <a href="index.html">Home</a>
+                <a href="find.html">Find Food</a>
+                <a href="planner.html">Meal Planner</a>
+                <a href="support.html">Get Support</a>
+            </div>
+
+            <div>
+                <h4>Helpful resources</h4>
+                <a href="https://www.211.org/">211</a>
+                <a href="https://www.feedingamerica.org/">
+                    Feeding America
+                </a>
+                <a href="https://www.fns.usda.gov/snap">SNAP</a>
+            </div>
+
+        </div>
+
+        <div class="container footer-bottom">
+            <span>© 2026 OpenPlate.</span>
+            <span>Student-designed UI for Good prototype.</span>
+        </div>
+
+    </footer>
+
+</body>
+</html>

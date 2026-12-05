@@ -42,6 +42,7 @@
             <nav id="navigation" aria-label="Main navigation">
                 <a href="index.html">Home</a>
                 <a href="find.html" aria-current="page">Find Food</a>
+                <a href="planner.html">Meal Planner</a>
                 <a href="support.html">Get Support</a>
             </nav>
 
@@ -76,7 +77,7 @@
                     <p>Explore food resources that fit your needs.</p>
                 </div>
 
-                <form id="search" class="finder-search">
+                <form id="search" class="finder-search" novalidate>
 
                     <div class="input-with-icon">
 
@@ -90,6 +91,7 @@
                                pattern="[0-9]{5}"
                                placeholder="Enter ZIP code"
                                autocomplete="postal-code"
+                               aria-describedby="status"
                                required>
 
                     </div>
@@ -112,8 +114,53 @@
 
             </div>
 
-            <p id="status" class="map-status" role="status">
-                Showing sample resources in Cincinnati, Ohio.
+            <p id="status" class="map-status is-info" role="status">
+                <i data-lucide="info"></i>
+                <span>Showing sample resources in Cincinnati, Ohio.</span>
+            </p>
+
+            <!-- "I NEED FOOD TODAY" MODE -->
+
+            <div id="immediate-banner"
+                 class="immediate-banner"
+                 tabindex="-1"
+                 aria-labelledby="immediate-title"
+                 role="region"
+                 hidden>
+
+                <span class="immediate-icon">
+                    <i data-lucide="utensils"></i>
+                </span>
+
+                <div class="immediate-text">
+                    <strong id="immediate-title">Showing food options for today.</strong>
+                    <p>
+                        We're showing free prepared meals that are open
+                        now and welcome walk-ins, nearest first. Opening
+                        times are fictional demonstration information.
+                    </p>
+                </div>
+
+                <div class="immediate-actions">
+                    <a class="button button-small" href="tel:211">
+                        <i data-lucide="phone"></i>
+                        Call 211
+                    </a>
+                    <button type="button"
+                            id="exit-immediate"
+                            class="button button-outline button-small">
+                        Show all resources
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- CONTEXT WHEN ARRIVING FROM THE PLANNER -->
+
+            <p id="plan-context" class="plan-context" hidden>
+                <i data-lucide="calendar-days"></i>
+                <span></span>
+                <a href="planner.html">Back to planner</a>
             </p>
 
             <div class="demo-notice">
@@ -130,15 +177,27 @@
 
             </div>
 
-            <button id="filter-toggle"
-                    class="button button-outline filter-mobile-button"
-                    aria-controls="filter-panel"
-                    aria-expanded="false">
+            <div class="finder-quick-row">
 
-                <i data-lucide="sliders-horizontal"></i>
-                Show filters
+                <button type="button"
+                        id="start-immediate"
+                        class="button button-urgent button-small">
+                    <i data-lucide="utensils"></i>
+                    I need food today
+                </button>
 
-            </button>
+                <button id="filter-toggle"
+                        type="button"
+                        class="button button-outline filter-mobile-button"
+                        aria-controls="filter-panel"
+                        aria-expanded="false">
+
+                    <i data-lucide="sliders-horizontal"></i>
+                    Show filters
+
+                </button>
+
+            </div>
 
         </section>
 
@@ -380,11 +439,36 @@
 
                 <div class="results-header">
 
-                    <h2 id="count" aria-live="polite">
+                    <div class="results-tabs"
+                         role="group"
+                         aria-label="Choose which resources to show">
+
+                        <button type="button"
+                                class="results-tab active"
+                                data-results-view="all"
+                                aria-pressed="true">
+                            <i data-lucide="list"></i>
+                            All results
+                        </button>
+
+                        <button type="button"
+                                class="results-tab"
+                                data-results-view="saved"
+                                aria-pressed="false">
+                            <i data-lucide="bookmark"></i>
+                            Saved
+                            <span class="tab-count" id="saved-count">0</span>
+                        </button>
+
+                    </div>
+
+                    <h2 id="count" aria-live="polite" tabindex="-1">
                         Nearby resources
                     </h2>
 
-                    <p>Sorted by nearest distance</p>
+                    <p id="results-subtitle">Sorted by nearest distance</p>
+
+                    <div id="active-filters" class="active-filters" hidden></div>
 
                 </div>
 
@@ -452,6 +536,7 @@
         <button id="close-dialog"
                 class="icon-button dialog-close"
                 type="button"
+                data-close
                 aria-label="Close resource details">
 
             <i data-lucide="x"></i>
@@ -476,7 +561,11 @@
                 Student prototype · Distances are straight-line estimates.
             </span>
 
-            <a href="support.html">Get Support</a>
+            <span>
+                <a href="planner.html">Meal Planner</a>
+                ·
+                <a href="support.html">Get Support</a>
+            </span>
 
         </div>
 
