@@ -1,0 +1,462 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FCF5EB">
+
+    <title>OpenPlate — A place at the table for everyone</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script defer src="app.js"></script>
+</head>
+
+<body>
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- NAVIGATION -->
+
+    <header class="site-header">
+        <div class="nav-container">
+
+            <a class="logo" href="index.html">
+                <span class="logo-mark">
+                    <i data-lucide="utensils"></i>
+                </span>
+                OpenPlate<span class="logo-dot">.</span>
+            </a>
+
+            <nav id="navigation" aria-label="Main navigation">
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="find.html">Find Food</a>
+                <a href="support.html">Get Support</a>
+            </nav>
+
+            <a class="button nav-cta" href="find.html">
+                Find food near me
+                <i data-lucide="arrow-up-right"></i>
+            </a>
+
+            <button class="menu-toggle icon-button"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    aria-controls="navigation">
+                <i data-lucide="menu"></i>
+            </button>
+
+        </div>
+    </header>
+
+    <main id="main">
+
+        <!-- HERO SECTION -->
+
+        <section class="hero container">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    GOOD FOOD. OPEN DOORS.
+                </div>
+
+                <h1>
+                    Everyone deserves
+                    a place at the <em>table.</em>
+                </h1>
+
+                <p class="hero-description">
+                    Discover free meals, affordable groceries and
+                    food support in your neighborhood.
+                    No judgment. Just community.
+                </p>
+
+                <form class="hero-search" action="find.html">
+
+                    <label for="zip">
+                        Let's find food near you.
+                    </label>
+
+                    <div class="search-input-row">
+
+                        <div class="input-with-icon">
+                            <i data-lucide="map-pin"></i>
+
+                            <input id="zip"
+                                   name="zip"
+                                   type="text"
+                                   inputmode="numeric"
+                                   maxlength="5"
+                                   pattern="[0-9]{5}"
+                                   placeholder="Enter your ZIP code"
+                                   autocomplete="postal-code"
+                                   required>
+                        </div>
+
+                        <button type="submit" class="button">
+                            Find food
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+
+                    </div>
+
+                    <a class="location-link" href="find.html?gps=1">
+                        <i data-lucide="locate-fixed"></i>
+                        Use my current location
+                    </a>
+
+                </form>
+
+                <div class="hero-reassurance">
+                    <span>
+                        <i data-lucide="check-circle-2"></i>
+                        Free to use
+                    </span>
+
+                    <span>
+                        <i data-lucide="check-circle-2"></i>
+                        No account needed
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- HERO PHOTOGRAPH -->
+
+            <div class="hero-visual">
+
+                <div class="hero-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=85"
+                        alt="A nourishing meal with colorful fresh vegetables"
+                        fetchpriority="high">
+
+                </div>
+
+                <div class="hero-note">
+                    <span class="note-icon">
+                        <i data-lucide="heart"></i>
+                    </span>
+
+                    <div>
+                        <strong>Food is for everyone.</strong>
+                        <p>A little support goes a long way.</p>
+                    </div>
+                </div>
+
+                <div class="decorative-circle" aria-hidden="true"></div>
+
+            </div>
+
+        </section>
+
+        <!-- REASSURANCE STRIP -->
+
+        <section class="reassurance-strip">
+
+            <div class="container reassurance-inner">
+
+                <span>
+                    <i data-lucide="heart-handshake"></i>
+                    Built around dignity
+                </span>
+
+                <span>
+                    <i data-lucide="map-pinned"></i>
+                    Community-centered
+                </span>
+
+                <span>
+                    <i data-lucide="shield-check"></i>
+                    No personal account required
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- FOOD CATEGORIES -->
+
+        <section class="section container">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">FIND WHAT YOU NEED</p>
+                    <h2>How can we help today?</h2>
+                </div>
+
+                <p>
+                    Everyone's needs are different.
+                    Start with what works for you.
+                </p>
+
+            </div>
+
+            <div class="category-grid">
+
+                <a class="category-card peach-card"
+                   href="find.html?type=meal">
+
+                    <div class="category-icon">
+                        <i data-lucide="soup"></i>
+                    </div>
+
+                    <h3>Prepared meals</h3>
+
+                    <p>
+                        Find community kitchens, meal programs
+                        and places serving free meals.
+                    </p>
+
+                    <span class="card-link">
+                        Find a meal
+                        <i data-lucide="arrow-right"></i>
+                    </span>
+
+                </a>
+
+                <a class="category-card green-card"
+                   href="find.html?type=grocery">
+
+                    <div class="category-icon">
+                        <i data-lucide="shopping-basket"></i>
+                    </div>
+
+                    <h3>Groceries & pantries</h3>
+
+                    <p>
+                        Discover food pantries, grocery assistance
+                        and affordable fresh food.
+                    </p>
+
+                    <span class="card-link">
+                        Find groceries
+                        <i data-lucide="arrow-right"></i>
+                    </span>
+
+                </a>
+
+                <a class="category-card pink-card"
+                   href="support.html">
+
+                    <div class="category-icon">
+                        <i data-lucide="hand-heart"></i>
+                    </div>
+
+                    <h3>Food assistance</h3>
+
+                    <p>
+                        Explore longer-term support, benefits
+                        and resources for you and your family.
+                    </p>
+
+                    <span class="card-link">
+                        Explore support
+                        <i data-lucide="arrow-right"></i>
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- HOW IT WORKS -->
+
+        <section class="how-section">
+
+            <div class="container section">
+
+                <div class="center-heading">
+                    <p class="eyebrow">SIMPLE BY DESIGN</p>
+                    <h2>Three steps. One less worry.</h2>
+                    <p>Finding food should not be complicated.</p>
+                </div>
+
+                <div class="steps-grid">
+
+                    <article class="step-card">
+
+                        <span class="step-number">01</span>
+
+                        <div class="step-icon">
+                            <i data-lucide="map-pin"></i>
+                        </div>
+
+                        <h3>Find your location</h3>
+
+                        <p>
+                            Enter your ZIP code or choose to use
+                            your current location.
+                        </p>
+
+                    </article>
+
+                    <article class="step-card">
+
+                        <span class="step-number">02</span>
+
+                        <div class="step-icon">
+                            <i data-lucide="list-filter"></i>
+                        </div>
+
+                        <h3>Explore your options</h3>
+
+                        <p>
+                            Filter by food type, availability,
+                            dietary needs and distance.
+                        </p>
+
+                    </article>
+
+                    <article class="step-card">
+
+                        <span class="step-number">03</span>
+
+                        <div class="step-icon">
+                            <i data-lucide="footprints"></i>
+                        </div>
+
+                        <h3>Plan your visit</h3>
+
+                        <p>
+                            Review the details and confirm
+                            availability with the provider.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="center">
+                    <a class="button" href="find.html">
+                        Explore the food finder
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- COMMUNITY SECTION -->
+
+        <section class="container section">
+
+            <div class="community-banner">
+
+                <div class="community-content">
+
+                    <p class="eyebrow">OUR PURPOSE</p>
+
+                    <h2>
+                        Nobody should have
+                        to go hungry.
+                    </h2>
+
+                    <p>
+                        OpenPlate is designed to make food
+                        assistance easier to discover, understand
+                        and access — because everyone deserves
+                        a nourishing meal.
+                    </p>
+
+                    <a class="button button-light"
+                       href="support.html">
+                        Discover more resources
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+
+                </div>
+
+                <div class="community-decoration" aria-hidden="true">
+                    <i data-lucide="heart-handshake"></i>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- IMMEDIATE SUPPORT -->
+
+        <section class="container help-section">
+
+            <div>
+                <h3>Need immediate food assistance?</h3>
+
+                <p>
+                    Contact 211 to connect with real food
+                    assistance and community resources.
+                </p>
+            </div>
+
+            <a class="button button-outline"
+               href="https://www.211.org/"
+               target="_blank"
+               rel="noopener">
+                Visit 211
+                <i data-lucide="arrow-up-right"></i>
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-grid">
+
+            <div>
+
+                <a class="logo" href="index.html">
+                    <span class="logo-mark">
+                        <i data-lucide="utensils"></i>
+                    </span>
+                    OpenPlate<span class="logo-dot">.</span>
+                </a>
+
+                <p>
+                    Connecting communities,
+                    one meal at a time.
+                </p>
+
+            </div>
+
+            <div>
+                <h4>Explore</h4>
+                <a href="index.html">Home</a>
+                <a href="find.html">Find Food</a>
+                <a href="support.html">Get Support</a>
+            </div>
+
+            <div>
+                <h4>Helpful resources</h4>
+                <a href="https://www.211.org/">211</a>
+                <a href="https://www.feedingamerica.org/">
+                    Feeding America
+                </a>
+                <a href="https://www.fns.usda.gov/snap">SNAP</a>
+            </div>
+
+        </div>
+
+        <div class="container footer-bottom">
+            <span>© 2026 OpenPlate.</span>
+            <span>Student-designed UI for Good prototype.</span>
+        </div>
+
+    </footer>
+
+</body>
+</html>
