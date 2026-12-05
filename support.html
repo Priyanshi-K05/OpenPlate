@@ -44,6 +44,8 @@
 
                 <a href="find.html">Find Food</a>
 
+                <a href="planner.html">Meal Planner</a>
+
                 <a href="support.html" aria-current="page">
                     Get Support
                 </a>
@@ -158,6 +160,74 @@
         </section>
 
 
+        <!-- GUIDED SUPPORT NAVIGATION -->
+
+        <section class="container section guide-section"
+                 aria-labelledby="guide-heading">
+
+            <div class="center-heading">
+
+                <p class="eyebrow">START HERE</p>
+
+                <h2 id="guide-heading">Find the right support for you.</h2>
+
+                <p>
+                    Choose the option that sounds most like your
+                    situation, and we'll point you to a helpful next step.
+                </p>
+
+            </div>
+
+            <form id="support-guide" class="guide-form">
+
+                <fieldset class="guide-options">
+
+                    <legend class="visually-hidden">
+                        What would help you most right now?
+                    </legend>
+
+                    <label class="guide-option">
+                        <input type="radio" name="need" value="meal-today">
+                        <i data-lucide="utensils"></i>
+                        <span>I need a meal today.</span>
+                    </label>
+
+                    <label class="guide-option">
+                        <input type="radio" name="need" value="groceries">
+                        <i data-lucide="shopping-basket"></i>
+                        <span>I need groceries for my household.</span>
+                    </label>
+
+                    <label class="guide-option">
+                        <input type="radio" name="need" value="no-kitchen">
+                        <i data-lucide="soup"></i>
+                        <span>I do not have access to cooking facilities.</span>
+                    </label>
+
+                    <label class="guide-option">
+                        <input type="radio" name="need" value="ongoing">
+                        <i data-lucide="calendar-days"></i>
+                        <span>I need ongoing food assistance.</span>
+                    </label>
+
+                    <label class="guide-option">
+                        <input type="radio" name="need" value="family">
+                        <i data-lucide="users"></i>
+                        <span>I am looking for food assistance for my family.</span>
+                    </label>
+
+                </fieldset>
+
+            </form>
+
+            <div id="guide-result"
+                 class="guide-result"
+                 aria-live="polite"
+                 hidden></div>
+
+        </section>
+
+
         <!-- FOOD ASSISTANCE PROGRAMS -->
 
         <section class="support-section" id="programs">
@@ -190,7 +260,7 @@
 
                     <!-- SNAP -->
 
-                    <article class="support-card">
+                    <article class="support-card" id="program-snap">
 
                         <div class="category-icon">
 
@@ -238,7 +308,7 @@
 
                     <!-- WIC -->
 
-                    <article class="support-card">
+                    <article class="support-card" id="program-wic">
 
                         <div class="category-icon">
 
@@ -286,7 +356,7 @@
 
                     <!-- FEEDING AMERICA -->
 
-                    <article class="support-card">
+                    <article class="support-card" id="program-feeding-america">
 
                         <div class="category-icon">
 
@@ -334,7 +404,7 @@
 
                     <!-- 211 -->
 
-                    <article class="support-card">
+                    <article class="support-card" id="program-211">
 
                         <div class="category-icon">
 
@@ -734,16 +804,28 @@
 
             </div>
 
-            <a class="button button-outline"
-               href="https://www.211.org/"
-               target="_blank"
-               rel="noopener">
+            <div class="help-actions">
 
-                Visit 211
+                <a class="button" href="tel:211">
 
-                <i data-lucide="arrow-up-right"></i>
+                    <i data-lucide="phone"></i>
 
-            </a>
+                    Call 211
+
+                </a>
+
+                <a class="button button-outline"
+                   href="https://www.211.org/"
+                   target="_blank"
+                   rel="noopener">
+
+                    Visit 211
+
+                    <i data-lucide="arrow-up-right"></i>
+
+                </a>
+
+            </div>
 
         </section>
 
@@ -786,6 +868,8 @@
                 <a href="index.html">Home</a>
 
                 <a href="find.html">Find Food</a>
+
+                <a href="planner.html">Meal Planner</a>
 
                 <a href="support.html">Get Support</a>
 
