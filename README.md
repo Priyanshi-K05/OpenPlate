@@ -96,4 +96,4 @@ AI tools were used throughout the project to assist with design implementation a
 ## Source Code and Live Application
 
 - **GitHub Repository:** [Source Code Destination](https://github.com/Priyanshi-K05/OpenPlate/tree/main)
-- **Live Application:**
+- **Live Application:** [Live Application Link](https://openplate-eta.vercel.app/)
