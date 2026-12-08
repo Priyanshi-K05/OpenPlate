@@ -91,7 +91,7 @@ AI tools were used throughout the project to assist with design implementation a
 
 ## Project Demo
 
-**Video Demo:**
+**Video Demo:** [Demo](https://mailuc-my.sharepoint.com/personal/patel3ag_mail_uc_edu/_layouts/15/stream.aspx?id=%2Fpersonal%2Fpatel3ag%5Fmail%5Fuc%5Fedu%2FDocuments%2FOther%2FRecordings%2FProject%203%20demo%20video%2D20261208%5F151510%2DMeeting%20Recording%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Ec01325c0%2D3369%2D4962%2Da4cf%2D54b3459aaefa)
 
 ## Source Code and Live Application
 
